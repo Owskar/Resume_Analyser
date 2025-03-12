@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "version": "2.0.0",
+    "timestamp": "2025-02-21T03:24:30.196987",
+    "file_info": {
+      "name": "Owskar_D_Ganbawale.pdf",
+      "type": ".pdf",
+      "hash": "4f5c8078128c99a3f235cd66c7bebaeb",
+      "size": 123633
+    }
+  },
+  "contact_info": {
+    "name": "Owskar Dayanand Ganbawale",
+    "email": "",
+    "phone": "",
+    "location": "",
+    "linkedin": "",
+    "portfolio": ""
+  },
+  "summary": "",
+  "education": [],
+  "experience": [],
+  "skills": {
+    "technical": [],
+    "soft": [],
+    "languages": [],
+    "tools": [],
+    "other": []
+  },
+  "certifications": [
+    {
+      "name": "",
+      "issuer": "Microsoft",
+      "date": "",
+      "id": ""
+    },
+    {
+      "name": "",
+      "issuer": "",
+      "date": "",
+      "id": ""
+    }
+  ],
+  "projects": [
+    {
+      "name": "",
+      "description": "Designed and implemented a database system and user-friendly interfaces for managing farmer details sugarcane deliveries and factory processes. ",
+      "technologies": [],
+      "url": ""
+    },
+    {
+      "name": "",
+      "description": "Technologies Java JSP Oracle HTML CSS JavaScript Ozone Layer Depletion Analysis and Prediction A machine learning model that analyzes past 40 years data and predicts future ozone layer levels. Scraped and processed 40 years of ozone data using web scraping techniques to create a comprehensive dataset. Predicted future ozone levels using advanced time-series algorithms for accurate forecasting. Technologies Machine Learning Time Series Algorithms Experience Java Full-stack Intern Digital Microsys Technologies February 2024 - June 2024 Developed a Sugarcane Factory Management System using Java JSP Servlets and JDBC to manage farmer data sugarcane yields and factory operations. as HTML CSS JavaScript JSP SQL and Oracle. Implemented CRUD operations for managing farmer details yield records and payment modules with MySQL Oracle integration. Designed a responsive and interactive user interface using HTML CSS JavaScript and Bootstrap improving user experience and ease of access. Technologies Java JSP MySQL Oracle HTML CSS JavaScript Bootstrap Technical Skills Languages Java C Python JSP Oracle-SQL HTML CSS JavaScript ReactJS PHP Bootstrap Course work Data Structures and Algorithms Object-Oriented ",
+      "technologies": [
+        "Java",
+        "JSP",
+        "Oracle",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "A",
+        "40",
+        "40",
+        "Java",
+        "2024",
+        "2024",
+        "Java",
+        "JSP",
+        "JDBC",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "JSP",
+        "SQL",
+        "Oracle",
+        "CRUD",
+        "MySQL",
+        "Oracle",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "Java",
+        "JSP",
+        "MySQL",
+        "Oracle",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bootstrap",
+        "Java",
+        "C",
+        "Python",
+        "JSP",
+        "Oracle",
+        "SQL",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "ReactJS",
+        "PHP",
+        "Bootstrap"
+      ],
+      "url": ""
+    },
+    {
+      "name": "",
+      "description": "Received an appreciation letter from college for teaching Mathematics-III. Achieved goodies from Geeks for Geeks for solving daily POTD challenges. Treasurer - Managed various events as a treasurer in the first year at Ashokrao Mane Group of Institutions. Placed in the top 500 in National engineering Olympiad organized by NEO Global. Certifications Career Essentials in Generative AI by Microsoft and LinkedIn Generic online training in Cyber Security for central government Ministries Departments by MeitY Government of India Web Development Masterclass online certification course by Udemy",
+      "technologies": [
+        "AI",
+        "III",
+        "NEO",
+        "MeitY",
+        "500",
+        "POTD",
+        "LinkedIn"
+      ],
+      "url": ""
+    }
+  ],
+  "languages": [],
+  "additional_info": {}
+}

@@ -8,20 +8,7 @@ from datetime import datetime
 import time
 
 
-# def calculate_resume_score(skills, recommendations):
-#     """
-#     Calculate a resume score based on extracted skills and recommended skills.
-#     Higher overlap between skills and recommendations results in a higher score.
-#     """
-#     match_count = len(set(skills) & set(recommendations.keys()))
-#     print("Match count ", match_count)
-#     total_recommendations = len(recommendations)
-#     print("total_recommendations", total_recommendations)
-#     score = (
-#         (match_count / total_recommendations) * 100 if total_recommendations > 0 else 0
-#     )
-#     print("score isss", score)
-#     return round(score, 2)
+
 def get_course_recommendations(skills: list[str]) -> dict[str, list[dict]]:
     """
     Get course recommendations based on skills.
@@ -141,157 +128,6 @@ def calculate_resume_score(skills, recommendations):
 
     return round(final_score, 2)
 
-    # def show_upload_page():
-    # st.title("\U0001F4C3 Resume Upload & Analysis")
-    # st.markdown("### Analyze your resume and get recommendations for improvement!")
-
-    # # Add a decorative animation
-    # st.markdown(
-    #     """
-    #     <style>
-    #     @keyframes gradient {
-    #         0% { background-position: 0% 50%; }
-    #         50% { background-position: 100% 50%; }
-    #         100% { background-position: 0% 50%; }
-    #     }
-    #     .header {
-    #         background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #fbc2eb);
-    #         background-size: 400% 400%;
-    #         animation: gradient 15s ease infinite;
-    #         color: white;
-    #         padding: 20px;
-    #         text-align: center;
-    #         border-radius: 10px;
-    #     }
-    #     </style>
-    #     <div class="header">✨ Smart Resume Analysis Tool ✨</div>
-    #     """,
-    #     unsafe_allow_html=True,
-    # )
-
-    # # Initialize parser and recommender
-    # parser = ResumeParser()
-    # recommender = SkillsRecommender()
-
-    # uploaded_file = st.file_uploader(
-    #     "Upload your resume", type=["pdf", "docx"], help="Supported formats: PDF, DOCX"
-    # )
-
-    # if uploaded_file:
-    #     # Create progress bar
-    #     progress_bar = st.progress(0)
-    #     status_text = st.empty()
-
-    #     try:
-    #         # Create folder to store uploaded resumes if it doesn't exist
-    #         upload_folder = "uploaded_resumes"
-    #         if not os.path.exists(upload_folder):
-    #             os.makedirs(upload_folder)
-
-    #         # Save file temporarily in the uploaded_resumes folder
-    #         temp_path = os.path.join(upload_folder, f"temp_{uploaded_file.name}")
-    #         with open(temp_path, "wb") as f:
-    #             f.write(uploaded_file.getbuffer())
-
-    #         # Simulate progress updates with animations
-    #         for i in range(5):
-    #             status_text.text(f"Processing resume... ({i * 20}% complete)")
-    #             progress_bar.progress(i * 20)
-    #             time.sleep(0.5)
-
-    #         # Parse resume
-    #         status_text.text("Extracting text from resume...")
-    #         text = parser.extract_text(temp_path)
-    #         progress_bar.progress(40)
-
-    #         status_text.text("Analyzing skills...")
-    #         skills = parser.extract_skills(text)
-    #         progress_bar.progress(60)
-
-    #         status_text.text("Generating recommendations...")
-    #         recommendations = recommender.get_recommendations(skills)
-    #         progress_bar.progress(80)
-
-    #         res = " ".join(skills)
-    #         # Calculate resume score
-    #         resume_score = calculate_resume_score(skills, recommendations)
-    #         # print("Skills isss.." + res)
-    #         # print(" and recommanendations iss", recommendations)
-    #         # Save to database
-    #         with get_db() as conn:
-    #             cursor = conn.cursor()
-    #             cursor.execute(
-    #                 """INSERT INTO resumes (user_id, filename, original_text,
-    #                                           parsed_data, skills, recommendations, resume_score)
-    #                        VALUES (?, ?, ?, ?, ?, ?, ?)""",
-    #                 (
-    #                     st.session_state.user_id,
-    #                     uploaded_file.name,
-    #                     text,
-    #                     json.dumps(parser.get_parsed_data()),
-    #                     json.dumps(skills),
-    #                     json.dumps(recommendations),
-    #                     resume_score,
-    #                 ),
-    #             )
-
-    #             # Update skill analytics
-    #             for skill in skills:
-    #                 cursor.execute(
-    #                     """INSERT INTO skill_analytics (skill_name, category)
-    #                            VALUES (?, ?)
-    #                            ON CONFLICT(skill_name) DO UPDATE
-    #                            SET frequency = frequency + 1,
-    #                                last_updated = CURRENT_TIMESTAMP""",
-    #                     (skill, parser.get_skill_category(skill)),
-    #                 )
-
-    #             conn.commit()
-
-    #         progress_bar.progress(100)
-    #         status_text.text("Analysis complete!")
-
-    #         # Display results with interactive widgets
-    #         st.balloons()
-    #         st.success("Resume analysis successfully completed!")
-
-    #         col1, col2, col3 = st.columns(3)
-
-    #         with col1:
-    #             st.subheader("Extracted Skills")
-    #             for category, category_skills in parser.categorize_skills(
-    #                 skills
-    #             ).items():
-    #                 if category_skills:
-    #                     st.markdown(f"**{category}:**")
-    #                     st.write(", ".join(category_skills))
-
-    #         with col2:
-    #             st.subheader("Recommended Skills")
-    #             for skill, relevance in recommendations.items():
-    #                 st.markdown(f"• {skill} (Relevance: {relevance:.0%})")
-
-    #         with col3:
-    #             st.subheader("Resume Score")
-    #             st.metric("Score", f"{resume_score}%")
-
-    #         st.markdown(
-    #             """---
-    #             ### What's next?
-    #             • Improve your resume by adding the recommended skills.
-    #             • Explore more tools to enhance your career.
-    #             """
-    #         )
-
-    #         # Cleanup
-    #         os.remove(temp_path)
-
-    #     except Exception as e:
-    #         st.error(f"Error processing file: {str(e)}")
-    #         # Ensure the temp file is removed even if there's an error
-    #         if os.path.exists(temp_path):
-    #             os.remove(temp_path)
-
 
 def show_upload_page():
     st.title("\U0001F4C3 Resume Upload & Analysis")
@@ -351,7 +187,7 @@ def show_upload_page():
             upload_folder = "uploaded_resumes"
             if not os.path.exists(upload_folder):
                 os.makedirs(upload_folder)
-
+            print("value os uploaded folder iss",upload_folder)
             # Save uploaded file
             temp_path = os.path.join(upload_folder, f"temp_{uploaded_file.name}")
             with open(temp_path, "wb") as f:

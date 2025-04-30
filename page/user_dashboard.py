@@ -43,13 +43,3 @@ def show_user_dashboard():
                     st.plotly_chart(fig)
             else:
                 st.info("Upload your resume to see analytics!")
-
-    with col2:
-        st.subheader("Quick Actions")
-        if st.button("📄 Upload New Resume"):
-            st.session_state.page = "upload"
-            st.rerun()
-
-        if st.button("👤 View Profile"):
-            st.session_state.page = "profile"
-            st.rerun()

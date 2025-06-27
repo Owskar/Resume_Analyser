@@ -15,7 +15,7 @@ def show_navigation():
                     (
                         "Admin Panel"
                         if st.session_state.get("user_role") == "admin"
-                        else None
+                        else "Settings"
                     ),
                     "Logout",
                 ],

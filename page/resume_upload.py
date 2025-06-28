@@ -63,10 +63,77 @@ def get_job_market_insights(skills: list[str]) -> dict:
     }
 
 
+# def calculate_resume_score(skills, recommendations):
+#     """
+#     Calculate a resume score based on extracted skills and recommended skills.
+#     Uses partial string matching and considers all recommendations as the total possible score.
+
+#     Args:
+#         skills (list): List of skills extracted from resume
+#         recommendations (dict): Dictionary of recommended skills with their weights
+
+#     Returns:
+#         float: Resume score rounded to 2 decimal places (0-100)
+#     """
+#     # Preprocess skills and recommendations for better matching
+#     processed_skills = [str(skill).lower().strip() for skill in skills]
+
+#     # Convert recommendations to list of tuples for easier processing
+#     # Also convert numpy float64 to regular float
+#     rec_items = [
+#         (str(skill).lower().strip(), float(weight))
+#         for skill, weight in recommendations.items()
+#     ]
+
+#     # Calculate maximum possible score (sum of all positive weights)
+#     max_possible_score = sum(weight for _, weight in rec_items if weight > 0)
+
+#     if max_possible_score == 0:
+#         return 0.0
+
+#     # Initialize score counter
+#     matched_score = 0
+
+#     # Track matched skills to avoid double counting
+#     matched_skills = set()
+
+#     # For each recommendation, check for matches
+#     for rec_skill, weight in rec_items:
+#         if weight <= 0:  # Skip zero-weighted skills
+#             continue
+
+#         rec_words = set(rec_skill.split())
+
+#         # Check each skill for matches
+#         for skill in processed_skills:
+#             skill_words = set(skill.split())
+
+#             # Calculate word overlap ratio
+#             overlap = len(rec_words & skill_words)
+#             if overlap > 0 and skill not in matched_skills:
+#                 # Calculate partial match score based on overlap
+#                 match_ratio = overlap / len(rec_words)
+#                 matched_score += weight * match_ratio
+#                 matched_skills.add(skill)
+#                 break
+
+#     # Calculate final percentage score
+#     final_score = (matched_score / max_possible_score) * 100
+
+#     # Debug information
+#     print(f"Matched score: {matched_score}")
+#     print(f"Maximum possible score: {max_possible_score}")
+#     print(f"Number of matched skills: {len(matched_skills)}")
+#     print(f"Final score: {final_score}")
+
+#     return round(final_score, 2)
+
+
+
 def calculate_resume_score(skills, recommendations):
     """
     Calculate a resume score based on extracted skills and recommended skills.
-    Uses partial string matching and considers all recommendations as the total possible score.
+    Improved version with better matching logic.
 
     Args:
         skills (list): List of skills extracted from resume
@@ -79,7 +146,6 @@ def calculate_resume_score(skills, recommendations):
     processed_skills = [str(skill).lower().strip() for skill in skills]
 
     # Convert recommendations to list of tuples for easier processing
-    # Also convert numpy float64 to regular float
     rec_items = [
         (str(skill).lower().strip(), float(weight))
         for skill, weight in recommendations.items()
@@ -94,28 +160,45 @@ def calculate_resume_score(skills, recommendations):
     # Initialize score counter
     matched_score = 0
 
-    # Track matched skills to avoid double counting
-    matched_skills = set()
-
-    # For each recommendation, check for matches
+    # For each recommendation, find the best match
     for rec_skill, weight in rec_items:
         if weight <= 0:  # Skip zero-weighted skills
             continue
 
         rec_words = set(rec_skill.split())
+        best_match_score = 0
 
         # Check each skill for matches
         for skill in processed_skills:
             skill_words = set(skill.split())
 
-            # Calculate word overlap ratio
+            # Method 1: Exact match (full credit)
+            if rec_skill == skill:
+                best_match_score = max(best_match_score, 1.0)
+                continue
+            
+            # Method 2: Substring match (high credit)
+            if rec_skill in skill or skill in rec_skill:
+                best_match_score = max(best_match_score, 0.9)
+                continue
+            
+            # Method 3: Word overlap with improved scoring
             overlap = len(rec_words & skill_words)
-            if overlap > 0 and skill not in matched_skills:
-                # Calculate partial match score based on overlap
-                match_ratio = overlap / len(rec_words)
-                matched_score += weight * match_ratio
-                matched_skills.add(skill)
-                break
+            if overlap > 0:
+                # Give more credit for partial matches
+                # Use the maximum of: overlap/rec_words or overlap/skill_words
+                match_ratio1 = overlap / len(rec_words)
+                match_ratio2 = overlap / len(skill_words)
+                match_ratio = max(match_ratio1, match_ratio2)
+                
+                # Boost the score if significant overlap
+                if match_ratio >= 0.5:  # 50% or more overlap
+                    match_ratio = min(1.0, match_ratio * 1.2)  # 20% bonus
+                
+                best_match_score = max(best_match_score, match_ratio)
+
+        # Add the best match score for this recommendation
+        matched_score += weight * best_match_score
 
     # Calculate final percentage score
     final_score = (matched_score / max_possible_score) * 100
@@ -123,11 +206,9 @@ def calculate_resume_score(skills, recommendations):
     # Debug information
     print(f"Matched score: {matched_score}")
     print(f"Maximum possible score: {max_possible_score}")
-    print(f"Number of matched skills: {len(matched_skills)}")
     print(f"Final score: {final_score}")
 
     return round(final_score, 2)
-
 
 def show_upload_page():
     st.title("\U0001F4C3 Resume Upload & Analysis")

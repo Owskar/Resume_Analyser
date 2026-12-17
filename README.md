@@ -11,9 +11,9 @@ A Streamlit application for resume analysis with login, user dashboard, resume u
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-On macOS or Linux, activate the environment with `source .venv/bin/activate`. Review the configuration and database utilities before deploying, and do not commit user resumes or credentials.
+Review the configuration and database utilities before deploying, and do not commit user resumes or credentials.
